@@ -1,31 +1,29 @@
 # backfill
 
-Diş klinikleri için online randevu sistemi. Amacı, iptal edilen randevudan boşalan saati bekleme listesindeki uygun kişiye teklif ederek yeniden doldurmak.
+An online appointment system for dental clinics. Its goal is to refill cancelled slots by offering them to a suitable patient on the waitlist.
 
-> Proje parça parça ekleniyor. Şu an randevu altyapısı hazır. Giriş ve yetkiler, ekranlar, bekleme listesi ve raporlar sırada.
+## Features
 
-## Şu an neler var?
+- Manage dentists, treatments, working hours and time off
+- Compute free slots on a 15-minute grid
+- Book and cancel appointments with clear rules
 
-- Hekim, hizmet, çalışma saati ve izin yönetimi
-- 15 dakikalık aralıklarla boş saat hesabı
-- Randevu alma ve iptal kuralları
+## How is double booking prevented?
 
-## Aynı saat iki kişiye nasıl verilmiyor?
+1. Every booking locks the dentist's row first and reads the calendar only after that, so requests for the same dentist wait for each other.
+2. A PostgreSQL `EXCLUDE` constraint rejects overlapping appointments even if the application code has a bug.
 
-1. Randevu işlemi önce hekimin satırını kilitler, takvimi ancak ondan sonra okur. Aynı hekime gelen istekler sıraya girer.
-2. PostgreSQL `EXCLUDE` kısıtı, kodda bir hata olsa bile çakışan kaydı reddeder.
+[`BookingServiceTest`](backend/src/test/java/com/backfill/appointment/BookingServiceTest.java) sends 20 simultaneous requests for the same slot: exactly one succeeds.
 
-[`BookingServiceTest`](backend/src/test/java/com/backfill/appointment/BookingServiceTest.java) aynı saate aynı anda 20 istek gönderir: yalnızca biri başarılı olur.
+## Running the tests
 
-## Testler
-
-Java 21 ve çalışan bir Docker gerekir. Testler gerçek PostgreSQL kullanır.
+You need Java 21 and a running Docker. The tests use a real PostgreSQL database.
 
 ```bash
 cd backend
 ./mvnw test
 ```
 
-## Teknolojiler
+## Tech stack
 
 Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL, Flyway, JUnit, Testcontainers
