@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: backfill
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+  tomcat:
+    threads:
+      max: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+# The database is configured with SPRING_DATASOURCE_URL, _USERNAME and _PASSWORD.
