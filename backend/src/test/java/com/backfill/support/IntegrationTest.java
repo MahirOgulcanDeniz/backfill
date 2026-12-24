@@ -1,5 +1,6 @@
 package com.backfill.support;
 
+import com.backfill.auth.TestTokens;
 import com.backfill.common.ClinicTime;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -25,9 +26,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /** Runs against a real PostgreSQL. All subclasses share one application context and one container. */
-@SpringBootTest
+@SpringBootTest(properties = "backfill.jwt-secret=test-secret-that-is-at-least-32-characters")
 @AutoConfigureMockMvc
-@Import({IntegrationTest.Infrastructure.class, TestData.class})
+@Import({IntegrationTest.Infrastructure.class, TestData.class, TestTokens.class})
 public abstract class IntegrationTest {
 
     /** A Monday. The clock starts at 08:00, an hour before the test dentists open. */
@@ -60,6 +61,9 @@ public abstract class IntegrationTest {
 
     @Autowired
     protected MockMvc mvc;
+
+    @Autowired
+    protected TestTokens tokens;
 
     @BeforeEach
     void resetState() {
