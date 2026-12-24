@@ -32,3 +32,6 @@ springdoc:
     path: /swagger-ui.html
 
 # The database is configured with SPRING_DATASOURCE_URL, _USERNAME and _PASSWORD.
+backfill:
+  jwt-secret: ${JWT_SECRET:}
+  jwt-ttl: 60m

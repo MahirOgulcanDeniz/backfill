@@ -1,12 +1,17 @@
 package com.backfill.config;
 
+import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
+import io.swagger.v3.oas.models.security.SecurityRequirement;
+import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 class OpenApiConfig {
+
+    private static final String BEARER = "bearer";
 
     @Bean
     OpenAPI openApi() {
@@ -14,6 +19,11 @@ class OpenApiConfig {
                 .info(new Info()
                         .title("Backfill API")
                         .version("v1")
-                        .description("Dental appointments that refill themselves from a waitlist."));
+                        .description("Dental appointments that refill themselves from a waitlist."))
+                .components(new Components().addSecuritySchemes(BEARER, new SecurityScheme()
+                        .type(SecurityScheme.Type.HTTP)
+                        .scheme("bearer")
+                        .bearerFormat("JWT")))
+                .addSecurityItem(new SecurityRequirement().addList(BEARER));
     }
 }
