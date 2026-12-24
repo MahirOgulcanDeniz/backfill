@@ -7,6 +7,7 @@ An online appointment system for dental clinics. Its goal is to refill cancelled
 - Manage dentists, treatments, working hours and time off
 - Compute free slots on a 15-minute grid
 - Book and cancel appointments with clear rules
+- Register and sign in, with separate patient and admin access
 
 ## How is double booking prevented?
 
@@ -14,6 +15,13 @@ An online appointment system for dental clinics. Its goal is to refill cancelled
 2. A PostgreSQL `EXCLUDE` constraint rejects overlapping appointments even if the application code has a bug.
 
 [`BookingServiceTest`](backend/src/test/java/com/backfill/appointment/BookingServiceTest.java) sends 20 simultaneous requests for the same slot: exactly one succeeds.
+
+## Security
+
+- Passwords are stored as BCrypt hashes. Sign-in returns a JWT that is valid for 60 minutes.
+- Roles and ownership are checked in the backend. Someone else's appointment returns `404`, so its existence is not revealed.
+- Errors use `ProblemDetail` with a stable `code`, such as `SLOT_TAKEN`.
+- The signing key is read from the `JWT_SECRET` environment variable and is never stored in the repository.
 
 ## Running the tests
 
@@ -26,4 +34,4 @@ cd backend
 
 ## Tech stack
 
-Java 21, Spring Boot 4, Spring Data JPA, PostgreSQL, Flyway, JUnit, Testcontainers
+Java 21, Spring Boot 4, Spring Data JPA, Spring Security (JWT), PostgreSQL, Flyway, JUnit, Testcontainers
