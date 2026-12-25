@@ -1,0 +1,54 @@
+<div class="page">
+  <h1>Randevular</h1>
+  <div class="filters">
+    <app-date-field label="Başlangıç" [(value)]="from" />
+    <app-date-field label="Bitiş" [(value)]="to" />
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Hekim</mat-label>
+      <mat-select [value]="dentistId()" (valueChange)="dentistId.set($event)">
+        <mat-option [value]="null">Tüm hekimler</mat-option>
+        @for (dentist of dentists.hasValue() ? dentists.value() : []; track dentist.id) {
+          <mat-option [value]="dentist.id">{{ dentist.fullName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Durum</mat-label>
+      <mat-select [value]="status()" (valueChange)="status.set($event)">
+        <mat-option [value]="null">Tüm durumlar</mat-option>
+        @for (entry of statuses; track entry[0]) {
+          <mat-option [value]="entry[0]">{{ entry[1] }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (loadError()) {
+    <p class="error" role="alert">{{ loadError() }}</p>
+  } @else if (appointments.hasValue()) {
+    @if (appointments.value().length > 0) {
+      <ul class="rows">
+        @for (appointment of appointments.value(); track appointment.id) {
+          <li class="row">
+            <div>
+              <strong>{{ appointment.startsAt | clinic }}</strong>
+              <p>{{ appointment.patientName }}, {{ appointment.treatmentName }}</p>
+              <p class="soft">{{ appointment.dentistName }}</p>
+            </div>
+            <div class="actions">
+              <app-status-label [status]="appointment.status" />
+              @if (canCancel(appointment)) {
+                <button matButton (click)="cancel(appointment)">İptal et</button>
+              }
+              @if (canMarkNoShow(appointment)) {
+                <button matButton (click)="markNoShow(appointment)">Gelmedi</button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">Bu filtrelerle randevu yok. Tarih aralığını genişletmeyi dene.</p>
+    }
+  }
+</div>

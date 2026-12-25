@@ -1,0 +1,72 @@
+<div class="page">
+  <h1>Çalışma saatleri</h1>
+  <div class="filters"><app-dentist-select (dentistId)="dentistId.set($event)" /></div>
+
+  @if (affected().length > 0) {
+    <section class="warning" role="status">
+      <h2>{{ affected().length }} randevu çalışma saatlerinin dışında kaldı</h2>
+      <p>Randevular korunuyor. Uygun değilse Randevular sekmesinden iptal et.</p>
+      <ul>
+        @for (appointment of affected(); track appointment.id) {
+          <li>
+            {{ appointment.startsAt | clinic }}: {{ appointment.patientName }},
+            {{ appointment.treatmentName }}
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (hours.hasValue()) {
+    <p class="soft">İki aralığın arası öğle molasıdır.</p>
+    <ul class="rows">
+      @for (day of days(); track day.id) {
+        <li class="day">
+          <mat-slide-toggle
+            [checked]="day.intervals.length > 0"
+            (change)="toggle(day, $event.checked)"
+          >
+            {{ day.name }}
+          </mat-slide-toggle>
+          <div class="intervals">
+            @for (interval of day.intervals; track $index) {
+              <div class="interval">
+                <mat-form-field subscriptSizing="dynamic">
+                  <mat-label>Başlangıç</mat-label>
+                  <mat-select
+                    [value]="interval.startTime"
+                    (valueChange)="change(day, $index, 'startTime', $event)"
+                  >
+                    @for (time of times; track time) {
+                      <mat-option [value]="time">{{ time }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field subscriptSizing="dynamic">
+                  <mat-label>Bitiş</mat-label>
+                  <mat-select
+                    [value]="interval.endTime"
+                    (valueChange)="change(day, $index, 'endTime', $event)"
+                  >
+                    @for (time of times; track time) {
+                      <mat-option [value]="time">{{ time }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <button matButton (click)="remove(day, $index)">Sil</button>
+              </div>
+            } @empty {
+              <p class="soft">Kapalı</p>
+            }
+            @if (day.intervals.length > 0) {
+              <button matButton (click)="add(day)">Aralık ekle</button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+    <div>
+      <button matButton="filled" [disabled]="saving()" (click)="save()">Saatleri kaydet</button>
+    </div>
+  }
+</div>
