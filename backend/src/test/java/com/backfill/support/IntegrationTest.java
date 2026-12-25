@@ -26,7 +26,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /** Runs against a real PostgreSQL. All subclasses share one application context and one container. */
-@SpringBootTest(properties = "backfill.jwt-secret=test-secret-that-is-at-least-32-characters")
+@SpringBootTest(properties = {
+        "backfill.jwt-secret=test-secret-that-is-at-least-32-characters",
+        "backfill.scheduling-enabled=false"})
 @AutoConfigureMockMvc
 @Import({IntegrationTest.Infrastructure.class, TestData.class, TestTokens.class})
 public abstract class IntegrationTest {
