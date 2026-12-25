@@ -1,5 +1,6 @@
 package com.backfill.auth;
 
+import com.backfill.demo.DemoAccount;
 import com.backfill.user.Role;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
@@ -27,6 +28,9 @@ final class AuthDtos {
     }
 
     record LoginRequest(@NotBlank @Size(max = 254) String email, @NotBlank @Size(max = 72) String password) {
+    }
+
+    record DemoLoginRequest(@NotNull DemoAccount account) {
     }
 
     record SessionResponse(String token, Instant expiresAt, String fullName, Role role) {

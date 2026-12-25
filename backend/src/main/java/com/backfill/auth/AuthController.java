@@ -1,5 +1,6 @@
 package com.backfill.auth;
 
+import com.backfill.auth.AuthDtos.DemoLoginRequest;
 import com.backfill.auth.AuthDtos.LoginRequest;
 import com.backfill.auth.AuthDtos.RegisterRequest;
 import com.backfill.auth.AuthDtos.SessionResponse;
@@ -32,5 +33,10 @@ class AuthController {
     @PostMapping("/login")
     SessionResponse login(@Valid @RequestBody LoginRequest request) {
         return auth.login(request);
+    }
+
+    @PostMapping("/demo")
+    SessionResponse enterDemo(@Valid @RequestBody DemoLoginRequest request) {
+        return auth.enterDemo(request.account());
     }
 }

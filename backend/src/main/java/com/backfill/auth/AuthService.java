@@ -6,6 +6,8 @@ import com.backfill.auth.AuthDtos.SessionResponse;
 import com.backfill.auth.TokenService.Token;
 import com.backfill.common.ApiException;
 import com.backfill.common.ErrorCode;
+import com.backfill.config.BackfillProperties;
+import com.backfill.demo.DemoAccount;
 import com.backfill.user.Role;
 import com.backfill.user.User;
 import com.backfill.user.UserRepository;
@@ -21,18 +23,24 @@ class AuthService {
     private final UserRepository users;
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokens;
+    private final BackfillProperties properties;
     private final Clock clock;
     private final String dummyHash;
 
-    AuthService(UserRepository users, PasswordEncoder passwordEncoder, TokenService tokens, Clock clock) {
+    AuthService(UserRepository users, PasswordEncoder passwordEncoder, TokenService tokens,
+            BackfillProperties properties, Clock clock) {
         this.users = users;
         this.passwordEncoder = passwordEncoder;
         this.tokens = tokens;
+        this.properties = properties;
         this.clock = clock;
         this.dummyHash = passwordEncoder.encode("no such user");
     }
 
     SessionResponse register(RegisterRequest request) {
+        if (properties.demoMode()) {
+            throw new ApiException(ErrorCode.REGISTRATION_DISABLED, "Registration is disabled in the demo");
+        }
         String email = normalize(request.email());
         if (users.existsByEmail(email)) {
             throw new ApiException(ErrorCode.EMAIL_TAKEN, "This email address is already registered");
@@ -51,6 +59,14 @@ class AuthService {
             throw new ApiException(ErrorCode.INVALID_CREDENTIALS, "Wrong email address or password");
         }
         return sessionFor(user.get());
+    }
+
+    SessionResponse enterDemo(DemoAccount account) {
+        if (!properties.demoMode()) {
+            throw ApiException.notFound("Demo account");
+        }
+        return sessionFor(users.findByEmail(account.email())
+                .orElseThrow(() -> ApiException.notFound("Demo account")));
     }
 
     private SessionResponse sessionFor(User user) {
