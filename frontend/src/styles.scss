@@ -1,0 +1,210 @@
+@use '@angular/material' as mat;
+
+// Articulating-paper blue marks taken time, base-plate-wax pink marks a gap.
+:root {
+  --ink: #15203f;
+  --ink-soft: #56607c;
+  --porcelain: #f3f6fb;
+  --surface: #ffffff;
+  --line: #d5dceb;
+  --blue: #1d3fbb;
+  --blue-wash: #e3e9fb;
+  --wax: #f5a3b5;
+  --wax-wash: #fdebef;
+  --wax-ink: #8c1f3b;
+  --display: 'Bricolage Grotesque Variable', sans-serif;
+}
+
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: mat.$blue-palette,
+      typography: 'Figtree Variable, sans-serif',
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: #1d3fbb,
+      on-primary: #ffffff,
+      secondary-container: #e3e9fb,
+      on-secondary-container: #15203f,
+      surface: #ffffff,
+      surface-container-high: #ffffff,
+      surface-container: #ffffff,
+      on-surface: #15203f,
+      on-surface-variant: #56607c,
+      outline: #8d97b3,
+      outline-variant: #d5dceb,
+      error: #b3203f,
+      corner-extra-large: 14px,
+    )
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--porcelain);
+  color: var(--ink);
+  font:
+    400 1rem/1.5 'Figtree Variable',
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.page {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 5rem;
+}
+.soft {
+  color: var(--ink-soft);
+}
+.error {
+  color: #b3203f;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// Rows of records: one line on wide screens, stacked on phones.
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.85rem 1rem;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+}
+.empty {
+  padding: 1.25rem 1rem;
+  border: 1px dashed #a9b4d0;
+  border-radius: 10px;
+  color: var(--ink-soft);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  > :not(button) {
+    flex: 1 1 11rem;
+    max-width: 18rem;
+  }
+  mat-form-field {
+    width: 100%;
+  }
+}
+.mat-mdc-dialog-content.dialog-form {
+  display: grid;
+  gap: 0.5rem;
+  min-width: min(24rem, 70vw);
+  padding-top: 0.5rem;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--blue-wash);
+  color: var(--blue);
+
+  &.CANCELLED,
+  &.RELEASED,
+  &.passive {
+    background: #e9ecf3;
+    color: var(--ink-soft);
+  }
+  &.HELD,
+  &.NO_SHOW {
+    background: var(--wax-wash);
+    color: var(--wax-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+section > h2 {
+  margin-bottom: 0.6rem;
+}
+
+.mat-mdc-form-field .mdc-text-field--outlined {
+  background: var(--surface);
+  border-radius: 4px;
+}
+.mat-mdc-dialog-title.mdc-dialog__title {
+  font-family: var(--display);
+  font-weight: 650;
+}
+
+@media (max-width: 40rem) {
+  .filters > :not(button) {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .row:has(.actions) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .row .actions {
+    align-items: center;
+    min-height: 2.25rem;
+  }
+}

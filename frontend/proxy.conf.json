@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://localhost:8080"
+  },
+  "/v3": {
+    "target": "http://localhost:8080"
+  },
+  "/swagger-ui": {
+    "target": "http://localhost:8080"
+  }
+}
