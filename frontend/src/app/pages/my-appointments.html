@@ -1,0 +1,43 @@
+<div class="page">
+  <h1>Randevularım</h1>
+
+  @if (loadError()) {
+    <p class="error" role="alert">{{ loadError() }}</p>
+  }
+
+  <section>
+    <h2>Yaklaşan</h2>
+    @if (upcoming().length > 0) {
+      <ul class="rows">
+        @for (appointment of upcoming(); track appointment.id) {
+          <li class="row">
+            <div>
+              <strong>{{ appointment.startsAt | clinic }}</strong>
+              <p>{{ appointment.treatmentName }}, {{ appointment.dentistName }}</p>
+            </div>
+            <button matButton (click)="cancel(appointment)">İptal et</button>
+          </li>
+        }
+      </ul>
+    } @else if (!appointments.isLoading()) {
+      <p class="empty">Yaklaşan randevun yok. <a routerLink="/randevu-al">Randevu al</a></p>
+    }
+  </section>
+
+  @if (past().length > 0) {
+    <section>
+      <h2>Geçmiş</h2>
+      <ul class="rows">
+        @for (appointment of past(); track appointment.id) {
+          <li class="row">
+            <div>
+              <strong>{{ appointment.startsAt | clinic }}</strong>
+              <p class="soft">{{ appointment.treatmentName }}, {{ appointment.dentistName }}</p>
+            </div>
+            <app-status-label [status]="appointment.status" />
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

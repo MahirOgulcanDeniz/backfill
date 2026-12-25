@@ -1,0 +1,164 @@
+.layout {
+  display: grid;
+  min-height: 100dvh;
+
+  @media (min-width: 56rem) {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.intro {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 2.5rem clamp(1.25rem, 6vw, 5rem);
+  background: var(--blue);
+  color: #fff;
+
+  h1 {
+    max-width: 13ch;
+    font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+}
+.brand {
+  font: 700 1.2rem/1 var(--display);
+}
+.lead {
+  max-width: 36ch;
+  font-size: 1.1rem;
+}
+
+.day {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 30rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: center;
+  }
+  time {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+}
+.block,
+.gap {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  border-radius: 5px;
+}
+.block {
+  background: #fff;
+  color: var(--ink);
+  font-weight: 550;
+}
+.slot {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+.gap {
+  background: var(--wax);
+  color: #4d0d1f;
+  font-weight: 550;
+  animation: gap 6s both;
+}
+.leaving {
+  z-index: 1;
+  animation: leave 6s both;
+}
+.arriving {
+  background: var(--wax-wash);
+  z-index: 2;
+  animation: arrive 6s both;
+}
+
+@keyframes leave {
+  0%,
+  25% {
+    transform: none;
+    opacity: 1;
+  }
+  35%,
+  100% {
+    transform: translateX(18%);
+    opacity: 0;
+  }
+}
+@keyframes gap {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  32%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes arrive {
+  0%,
+  72% {
+    clip-path: inset(0 100% 0 0 round 5px);
+  }
+  85%,
+  100% {
+    clip-path: inset(0 0 0 0 round 5px);
+  }
+}
+
+.entry {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  width: 100%;
+  max-width: 32rem;
+  padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+
+  h2 {
+    font-size: 1.6rem;
+  }
+}
+form {
+  display: grid;
+  gap: 0.25rem;
+  width: 100%;
+}
+.accounts {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+}
+.account {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  strong {
+    font-size: 1.1rem;
+  }
+  span {
+    color: var(--ink-soft);
+  }
+  &:hover {
+    border-color: var(--blue);
+    background: var(--blue-wash);
+  }
+}

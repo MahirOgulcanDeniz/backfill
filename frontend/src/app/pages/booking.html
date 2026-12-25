@@ -1,0 +1,81 @@
+<div class="page">
+  <h1>Randevu al</h1>
+
+  <div class="filters">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Hizmet</mat-label>
+      <mat-select [value]="treatmentId()" (valueChange)="treatmentId.set($event)">
+        @for (treatment of treatments.hasValue() ? treatments.value() : []; track treatment.id) {
+          <mat-option [value]="treatment.id">
+            {{ treatment.name }} ({{ treatment.durationMinutes }} dk)
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Hekim</mat-label>
+      <mat-select
+        [value]="dentistId()"
+        [disabled]="!treatmentId()"
+        (valueChange)="dentistId.set($event)"
+      >
+        @for (dentist of dentists.hasValue() ? dentists.value() : []; track dentist.id) {
+          <mat-option [value]="dentist.id">{{ dentist.fullName }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <app-date-field label="Gün" [(value)]="date" [min]="today" />
+  </div>
+
+  <div class="days" role="group" aria-label="Önümüzdeki iki hafta">
+    @for (day of days; track day.date) {
+      <button
+        type="button"
+        [class.chosen]="day.date === date()"
+        [attr.aria-pressed]="day.date === date()"
+        (click)="date.set(day.date)"
+      >
+        <span>{{ day.weekday }}</span>
+        <strong>{{ day.day }}</strong>
+      </button>
+    }
+  </div>
+
+  <section class="slots" [attr.aria-busy]="slots.isLoading()">
+    @if (slotsError()) {
+      <p class="error" role="alert">{{ slotsError() }}</p>
+    } @else if (!treatmentId()) {
+      <p class="empty">Boş saatleri görmek için bir hizmet seç.</p>
+    } @else if (parts().length === 0 && !slots.isLoading() && !dentists.isLoading()) {
+      <p class="empty">Bu gün boş saat yok. Başka bir gün veya hekim seç.</p>
+    }
+    @for (part of parts(); track part.name) {
+      <div>
+        <h2>{{ part.name }}</h2>
+        <div class="grid">
+          @for (slot of part.slots; track slot.startsAt) {
+            <button
+              type="button"
+              class="slot"
+              [class.chosen]="slot === selected()"
+              [attr.aria-pressed]="slot === selected()"
+              (click)="selected.set(slot)"
+            >
+              {{ slot.startsAt | clinic: 'time' }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </section>
+
+  @if (selected(); as slot) {
+    <div class="summary">
+      <p>
+        <strong>{{ slot.startsAt | clinic: 'day' }}</strong><br />
+        {{ slot.startsAt | clinic: 'time' }} ile {{ slot.endsAt | clinic: 'time' }} arası
+      </p>
+      <button matButton="filled" [disabled]="booking()" (click)="book(slot)">Randevuyu al</button>
+    </div>
+  }
+</div>
